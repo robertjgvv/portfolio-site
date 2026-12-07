@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Robert Billings — engineering, technology and manufacturing operations. Technical ownership, capital efficiency and cross-functional execution.">
+<meta name="description" content="Robert Billings | Engineering, technology, and manufacturing operations. Technical leadership, capital efficiency, and cross-functional execution.">
 <meta name="theme-color" content="#f6f5ef">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2710%27 fill=%27%23253a30%27/%3E%3Ctext x=%2732%27 y=%2741%27 text-anchor=%27middle%27 font-family=%27Arial,sans-serif%27 font-size=%2726%27 font-weight=%27700%27 fill=%27%23f6f5ef%27%3ERB%3C/text%3E%3C/svg%3E">
 <meta property="og:title" content="Robert Billings | Engineering &amp; Operations">
 <meta property="og:description" content="Engineering with business in mind. Technical ownership, capital efficiency and cross-functional execution.">
 <meta property="og:type" content="website">
@@ -99,16 +100,65 @@ html { scroll-behavior:smooth; } body { margin:0; } @media(prefers-reduced-motio
 @media(prefers-reduced-motion:reduce) { .rb-site * { transition:none!important; } }
 
 .rb-site footer[id] { scroll-margin-top:120px; }
+
+/* Editorial refinements */
+.rb-site { font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; --muted:#505951; --line:#d6d9cf; }
+.rb-header { background:rgba(246,245,239,.96); }
+@supports (backdrop-filter:blur(12px)) { .rb-header { background:rgba(246,245,239,.9); backdrop-filter:blur(12px); } }
+.rb-mark { background:var(--forest); color:#f6f5ef; border-color:var(--forest); border-radius:3px; }
+.rb-contact-link { border-radius:4px; }
+.rb-nav a { padding:8px 0; }
+.rb-hero { background:radial-gradient(ellipse at 85% 0%,rgba(112,132,99,.075),transparent 48%); }
+.rb-hero h1 { font-weight:590; letter-spacing:-.066em; text-wrap:balance; }
+.rb-hero h1 span { color:#586e55; }
+.rb-hero-aside { border-left-color:#b9c2b3; }
+.rb-practice-inner { border-radius:6px; background:linear-gradient(118deg,#253a30,#30473a); }
+.rb-practice { margin-bottom:76px; }
+.rb-section-head h2 { font-weight:570; letter-spacing:-.052em; text-wrap:balance; }
+.rb-work-row h3 { letter-spacing:-.04em; }
+.rb-work-row { transition:background .2s; }
+.rb-work-row:hover { background:rgba(91,115,86,.035); }
+.rb-career { background:#e9ece4; }
+.rb-career-layout { grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:52px; }
+.rb-career-aside { padding-right:0; }
+.rb-credential { border-top:1px solid #cbd0c5; margin-top:20px; padding-top:18px; }
+.rb-credential h3 { font-size:19px; font-weight:600; letter-spacing:-.025em; line-height:1.3; margin:7px 0 4px; }
+.rb-credential p { font-size:14px; margin:0 0 20px; }
+.rb-career-aside .rb-textlink { margin-top:8px; white-space:normal; }
+.rb-timeline { border-top:0; }
+.rb-employer { display:flex; justify-content:space-between; align-items:baseline; gap:10px 20px; flex-wrap:wrap; padding:0 0 14px; border-bottom:1px solid #b9c4b6; }
+.rb-employer h3 { font-size:24px; font-weight:650; letter-spacing:-.04em; }
+.rb-employer > span { font-size:12px; color:var(--muted); }
+.rb-current { padding:24px 0 26px; }
+.rb-current-label { display:inline-flex; align-items:center; gap:7px; color:#425c43; }
+.rb-current h3 { font-size:clamp(23px,2.4vw,30px); }
+.rb-current p { font-size:16px; line-height:1.65; }
+.rb-prior-label { padding:20px 0 2px; color:var(--muted); }
+.rb-prior { padding:16px 0 19px; gap:7px; }
+.rb-prior .rb-role-meta { align-items:baseline; }
+.rb-prior .rb-role-meta span:first-child { text-transform:none; letter-spacing:-.02em; font-size:17px; font-weight:600; color:var(--ink); }
+.rb-prior p { font-size:14px; }
+.rb-employer-secondary { margin-top:31px; }
+.rb-tags { gap:6px 14px; }
+.rb-tags span + span::before { margin-right:14px; }
+.rb-perspective h3 { font-weight:590; }
+.rb-email { display:block; margin-top:3px; font-size:12px; color:#c3d0c1; }
+.rb-footer h2 { letter-spacing:-.055em; }
+.rb-skip { position:absolute; z-index:30; top:10px; left:10px; padding:10px 14px; background:var(--forest); color:#fff!important; transform:translateY(-200%); }
+.rb-skip:focus { transform:translateY(0); }
+.rb-site #main-content { scroll-margin-top:92px; }
+@media(max-width:720px) { .rb-hero h1 { text-wrap:initial; } .rb-practice { margin-bottom:48px; } .rb-career-layout { display:flex; flex-direction:column; gap:30px; } .rb-career-aside { order:2; } .rb-timeline { order:1; } .rb-employer h3 { font-size:22px; } .rb-prior .rb-role-meta { gap:4px 12px; } .rb-site #main-content { scroll-margin-top:120px; } }
+
 </style>
 </head>
 <body>
-<div class="rb-site" id="home">
+<div class="rb-site" id="home"><a class="rb-skip" href="#main-content">Skip to content</a>
 <header class="rb-header"><div class="rb-wrap rb-header-inner">
 <a class="rb-brand" href="#home" aria-label="Robert Billings home"><span class="rb-mark" aria-hidden="true">RB</span>Robert Billings</a>
-<nav class="rb-nav" aria-label="Main navigation"><a href="#experience">Experience</a><a href="#work">Selected work</a><a href="#perspective">Perspective</a></nav>
+<nav class="rb-nav" aria-label="Main navigation"><a href="#work">Selected work</a><a href="#experience">Experience</a><a href="#perspective">Perspective</a></nav>
 <a class="rb-contact-link" href="#contact">Get in touch <svg class="rb-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </div></header>
-<main>
+<main id="main-content">
 <section class="rb-hero" aria-labelledby="rb-hero-title"><div class="rb-wrap">
 <div class="rb-label rb-hero-kicker"><span class="rb-dot"></span> Engineering · Technology · Operations</div>
 <div class="rb-hero-grid">
@@ -118,39 +168,47 @@ html { scroll-behavior:smooth; } body { margin:0; } @media(prefers-reduced-motio
 <div><div class="rb-label rb-muted">Based in</div><p>Detroit metropolitan area</p></div>
 <div><div class="rb-label rb-muted">Education</div><p>Engineering Management, M.Eng. in progress<br>Penn State</p></div>
 </aside></div>
-<div class="rb-hero-bottom"><p class="rb-intro">I'm Robert Billings. I bring technical depth and an operational perspective to complex engineering initiatives, with a focus on capital efficiency, cross-functional execution and building sustainable engineering capability.</p><a class="rb-textlink" href="#work">Explore selected work <svg class="rb-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+<div class="rb-hero-bottom"><p class="rb-intro">I'm Robert Billings, an engineer at General Motors focused on turning technical decisions into business results. My work spans industrial automation, capital efficiency, and the execution of complex manufacturing programs.</p><a class="rb-textlink" href="#work">Explore selected work <svg class="rb-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 </div></section>
 <div class="rb-wrap rb-practice"><div class="rb-practice-inner">
-<article class="rb-practice-item"><div class="rb-label">01 / Strategy</div><h2>Technical direction</h2><p>Connecting engineering decisions to operational priorities, cost and long-term value.</p></article>
-<article class="rb-practice-item"><div class="rb-label">02 / Execution</div><h2>Programme delivery</h2><p>Bringing complex workstreams, stakeholders and technical requirements together.</p></article>
-<article class="rb-practice-item"><div class="rb-label">03 / Leadership</div><h2>Building capability</h2><p>Developing people, strengthening alignment and enabling effective teams.</p></article>
+<article class="rb-practice-item"><div class="rb-label">01 / Strategy</div><h2>Technical direction</h2><p>Balancing technical requirements, operational priorities, and long-term value.</p></article>
+<article class="rb-practice-item"><div class="rb-label">02 / Execution</div><h2>Program delivery</h2><p>Establishing clear ownership, aligning stakeholders, and moving complex work forward.</p></article>
+<article class="rb-practice-item"><div class="rb-label">03 / Leadership</div><h2>Building capability</h2><p>Developing talent and strengthening the technical capability of teams.</p></article>
 </div></div>
 <section id="work" class="rb-section"><div class="rb-wrap">
-<div class="rb-section-head"><div class="rb-label">01 / Selected initiatives</div><div><h2>From technical decisions to operational impact.</h2><p>A selection of work across industrial systems, engineering delivery and manufacturing operations.</p></div></div>
-<div class="rb-work-list"><article class="rb-work-row"><div class="rb-index">01</div><div><div class="rb-label rb-muted">Capital efficiency / Industrial automation</div><h3>Bringing engineering capability in-house.</h3><p>Primary controls owner of an internally developed pilot automation cell, bringing together software, electrical architecture, robotics and equipment commissioning.</p></div><div class="rb-outcome"><div><div class="rb-label rb-muted">Business contribution</div><p>Supported an alternative to an outsourced equipment build while developing internal engineering capability.</p></div><div class="rb-scope">Technical ownership · Contractor direction · Commissioning</div></div></article>
-<article class="rb-work-row"><div class="rb-index">02</div><div><div class="rb-label rb-muted">Programme execution / Manufacturing operations</div><h3>Aligning teams around complex technical programmes.</h3><p>Led cross-functional kick-offs and recurring plant coordination, translating technical requirements into defined workstreams, owners, milestones and issue resolution.</p></div><div class="rb-outcome"><div><div class="rb-label rb-muted">Business contribution</div><p>Created a shared operating rhythm across engineering, manufacturing, software and external partners.</p></div><div class="rb-scope">Stakeholder alignment · Risk management · Delivery planning</div></div></article>
-<article class="rb-work-row"><div class="rb-index">03</div><div><div class="rb-label rb-muted">Systems architecture / Operational reliability</div><h3>Designing for the realities of production.</h3><p>Developed equipment architectures, test systems and proactive diagnostic solutions to support more reliable manufacturing processes and informed technical decisions.</p></div><div class="rb-outcome"><div><div class="rb-label rb-muted">Business contribution</div><p>Connected engineering design decisions to equipment maintainability, operational risk and long-term performance.</p></div><div class="rb-scope">Controls architecture · Testing · Reliability</div></div></article></div>
-<p class="rb-note">Professional initiatives are described at a high level to respect employer confidentiality.</p>
+<div class="rb-section-head"><div class="rb-label">01 / Selected initiatives</div><div><h2>From technical decisions to operational impact.</h2><p>Selected work across industrial automation, manufacturing operations, and engineering program delivery.</p></div></div>
+<div class="rb-work-list"><article class="rb-work-row"><div class="rb-index">01</div><div><div class="rb-label rb-muted">Capital efficiency / Industrial automation</div><h3>Bringing engineering capability in-house.</h3><p>Served as the primary controls owner for an in-house pilot automation cell, overseeing controls integration and coordinating contractor work through build and commissioning.</p></div><div class="rb-outcome"><div><div class="rb-label rb-muted">Business contribution</div><p>Enabled an alternative to an outsourced equipment build, supporting capital efficiency and retaining technical knowledge internally.</p></div><div class="rb-scope">Technical ownership · Contractor direction · Commissioning</div></div></article>
+<article class="rb-work-row"><div class="rb-index">02</div><div><div class="rb-label rb-muted">Program execution / Manufacturing operations</div><h3>Aligning teams around complex technical programs.</h3><p>Led project kickoffs and recurring plant reviews, establishing scope, responsibilities, milestones, and issue resolution across technical teams.</p></div><div class="rb-outcome"><div><div class="rb-label rb-muted">Business contribution</div><p>Established a common delivery process across plant operations, engineering, software, and external partners.</p></div><div class="rb-scope">Stakeholder alignment · Risk management · Delivery planning</div></div></article>
+<article class="rb-work-row"><div class="rb-index">03</div><div><div class="rb-label rb-muted">Systems architecture / Operational reliability</div><h3>Designing for the realities of production.</h3><p>Developed equipment architectures, test systems, and proactive diagnostic solutions to support informed design decisions and reliable production.</p></div><div class="rb-outcome"><div><div class="rb-label rb-muted">Business contribution</div><p>Addressed maintainability, operational risk, and long-term performance early in the engineering process.</p></div><div class="rb-scope">Controls architecture · Testing · Reliability</div></div></article></div>
+<p class="rb-note">Project details are limited to protect employer confidentiality.</p>
 </div></section>
 <section id="experience" class="rb-section rb-career"><div class="rb-wrap">
-<div class="rb-section-head"><div class="rb-label">02 / Professional background</div><div><h2>A foundation in engineering. A focus on leadership.</h2></div></div>
-<div class="rb-career-layout"><aside class="rb-career-aside"><div class="rb-label rb-muted">Career trajectory</div><p>My background spans industrial automation, software development, manufacturing operations and team coordination. I am continuing to develop that foundation through graduate study in engineering management.</p><a class="rb-textlink" href="https://www.linkedin.com/in/robert--billings/" target="_blank" rel="noopener noreferrer">LinkedIn profile <svg class="rb-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></aside>
-<div class="rb-timeline"><article class="rb-role"><div class="rb-role-meta"><span>General Motors</span><span>2025 — Present</span></div><h3>SDV Tooling &amp; Equipment Controls Engineer</h3><p>Own technical workstreams for software-defined vehicle manufacturing equipment, from architecture and planning through equipment build and commissioning. Coordinate plant stakeholders, direct contractor technical work, and develop early-career engineering talent.</p><div class="rb-tags"><span>Technical ownership</span><span>Programme delivery</span><span>People development</span></div></article>
-<article class="rb-role"><div class="rb-role-meta"><span>General Motors</span><span>2025</span></div><h3>Manufacturing Engineer Intern</h3><p>Initiated development of a custom connected electronics platform for proactive diagnostics and equipment loss prevention.</p><div class="rb-tags"><span>Product development</span><span>Connected systems</span></div></article>
-<article class="rb-role"><div class="rb-role-meta"><span>General Motors</span><span>2023 — 2024</span></div><h3>Controls Engineer Intern</h3><p>Implemented equipment monitoring and loss-prevention solutions, modernised legacy controls and supported production reliability.</p><div class="rb-tags"><span>Industrial automation</span><span>Operational efficiency</span></div></article>
-<article class="rb-role"><div class="rb-role-meta"><span>Pennsylvania State University</span><span>2021 — 2022</span></div><h3>Student Manager</h3><p>Coordinated schedules and coverage for a large student workforce, supported team operations and organised employee engagement activities.</p><div class="rb-tags"><span>Workforce coordination</span><span>Team operations</span></div></article></div>
-<div class="rb-education"><div><div class="rb-label rb-muted">Graduate education · In progress</div><h3>Master of Engineering Management</h3><p>Pennsylvania State University</p></div><div><div class="rb-label rb-muted">Undergraduate education</div><h3>B.S. Software Engineering</h3><p>Pennsylvania State University</p></div></div>
+<div class="rb-section-head"><div class="rb-label">02 / Experience</div><div><h2>Professional experience.</h2><p>A career spanning manufacturing engineering, technical program delivery, and team development.</p></div></div>
+<div class="rb-career-layout">
+<aside class="rb-career-aside"><div class="rb-label rb-muted">Education &amp; development</div>
+<div class="rb-credential"><div class="rb-label rb-muted">Graduate study · In progress</div><h3>Master of Engineering Management</h3><p>Pennsylvania State University</p></div>
+<div class="rb-credential"><div class="rb-label rb-muted">Undergraduate</div><h3>B.S. in Software Engineering</h3><p>Pennsylvania State University</p></div>
+<a class="rb-textlink" href="https://www.linkedin.com/in/robert--billings/" target="_blank" rel="noopener noreferrer">Full professional profile <svg class="rb-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></aside>
+<div class="rb-timeline">
+<div class="rb-employer"><h3>General Motors</h3><span>Manufacturing &amp; engineering</span></div>
+<article class="rb-role rb-current"><div class="rb-role-meta"><span class="rb-current-label"><span class="rb-dot"></span> Current position</span><span>Aug 2025 – Present</span></div><h3>SDV Tooling &amp; Equipment Controls Engineer</h3><p>Lead controls workstreams for software-defined vehicle manufacturing equipment, from technical architecture and risk planning through build and commissioning. Direct contractor and vendor technical work, coordinate plant and engineering stakeholders, and mentor early-career engineers.</p><div class="rb-tags"><span>Technical ownership</span><span>Program execution</span><span>People development</span></div></article>
+<div class="rb-label rb-prior-label">Previous positions</div>
+<article class="rb-role rb-prior"><div class="rb-role-meta"><span>Manufacturing Engineer Intern</span><span>Jun – Aug 2025</span></div><p>Initiated development of a cellular-connected electronics platform for equipment diagnostics and loss prevention.</p></article>
+<article class="rb-role rb-prior"><div class="rb-role-meta"><span>Controls Engineer Intern</span><span>Jun 2023 – Aug 2024</span></div><p>Delivered equipment monitoring and loss-prevention solutions and modernized legacy controls to support production reliability.</p></article>
+<div class="rb-employer rb-employer-secondary"><h3>Pennsylvania State University</h3><span>Operations &amp; team leadership</span></div>
+<article class="rb-role rb-prior"><div class="rb-role-meta"><span>Student Manager</span><span>Nov 2021 – Apr 2022</span></div><p>Managed staffing schedules and coverage for a large student workforce and coordinated employee engagement activities.</p></article>
+</div>
 </div></div></section>
 <section id="perspective" class="rb-section"><div class="rb-wrap">
-<div class="rb-section-head"><div class="rb-label">03 / Perspective</div><div><h2>How I approach engineering.</h2><p>The principles that guide my work, from technical design to the coordination of people and projects.</p></div></div>
-<div class="rb-perspectives"><article class="rb-perspective"><div class="rb-index">01</div><h3>Start with the business problem.</h3><p>The right technical solution starts with understanding what the organisation needs to accomplish, what constraints exist and how success will be measured.</p></article>
-<article class="rb-perspective"><div class="rb-index">02</div><h3>Build for the people who operate it.</h3><p>A system is only as useful as its ability to be understood, maintained and improved by the people who depend on it.</p></article>
-<article class="rb-perspective"><div class="rb-index">03</div><h3>Execution is a team sport.</h3><p>Clear ownership, shared priorities and effective communication are as important to delivery as sound technical decisions.</p></article></div>
+<div class="rb-section-head"><div class="rb-label">03 / Perspective</div><div><h2>How I approach engineering.</h2><p>Principles that guide my decisions across technical design, program delivery, and team development.</p></div></div>
+<div class="rb-perspectives"><article class="rb-perspective"><div class="rb-index">01</div><h3>Start with the business problem.</h3><p>Effective engineering starts with a clear understanding of the business objective, the constraints, and the criteria for success.</p></article>
+<article class="rb-perspective"><div class="rb-index">02</div><h3>Build for the people who operate it.</h3><p>Design decisions should account for the people who will operate, maintain, and improve a system throughout its life cycle.</p></article>
+<article class="rb-perspective"><div class="rb-index">03</div><h3>Execution requires alignment.</h3><p>Clear accountability, shared priorities, and consistent communication are essential to delivering complex technical work.</p></article></div>
 </div></section></main>
 <footer id="contact" class="rb-footer"><div class="rb-wrap">
-<div class="rb-footer-main"><div><div class="rb-label">04 / Contact</div><h2>Good engineering starts with a conversation.</h2><p>I'm interested in connecting with people working across technology, engineering leadership and the future of manufacturing.</p></div>
+<div class="rb-footer-main"><div><div class="rb-label">04 / Contact</div><h2>Let's connect.</h2><p>I welcome conversations about engineering, technology leadership, and the future of manufacturing.</p></div>
 <div class="rb-footer-links">
-<a href="mailto:rylenbillings@gmail.com"><span>Email</span><svg class="rb-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a href="mailto:rylenbillings@gmail.com"><span>Email <small class="rb-email">rylenbillings@gmail.com</small></span><svg class="rb-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <a href="https://www.linkedin.com/in/robert--billings/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><svg class="rb-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <a href="https://github.com/robertjgvv" target="_blank" rel="noopener noreferrer"><span>GitHub</span><svg class="rb-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </div></div><div class="rb-footer-bottom"><span>© 2026 Robert Billings</span><span>Personal website · Views are my own.</span><a href="#home">Back to top ↑</a></div>
