@@ -1,403 +1,253 @@
 import React from "react";
 
-const focus_items = [
-  { label: "Focus", value: "Automation · Controls · Software · Data" },
-  { label: "Industry", value: "Manufacturing · Automotive" },
-  { label: "Location", value: "Warren / Royal Oak, Michigan" },
-  { label: "Education", value: "B.S. Software Engineering · Penn State" },
+const links = [
+  { label: "Experience", href: "#experience" },
+  { label: "Selected work", href: "#work" },
+  { label: "Perspective", href: "#perspective" },
 ];
 
-const skill_groups = [
-  {
-    title: "Software",
-    items: "C#, Java, Python, C++, JavaScript, SQL",
-  },
-  {
-    title: "Controls & Hardware",
-    items: "PLCs, HMIs, robotics, IO-Link, Raspberry Pi",
-  },
-  {
-    title: "Tools & Platforms",
-    items: ".NET, Visual Studio, Git, SolidWorks, AutoCAD",
-  },
-  {
-    title: "Focus Areas",
-    items: "Automation, process improvement, data integration, traceability",
-  },
-];
-
-const projects = [
+const initiatives = [
   {
     number: "01",
-    title: "Manufacturing Automation Systems",
-    label: "Manufacturing automation · standards development",
-    description:
-      "Automation-focused systems work centred on FANUC cobots, Rockwell PLC platforms, and repeatable manufacturing standards for electrical production environments.",
-    impact:
-      "Focused on setting clearer technical standards, improving process visibility, and turning complex automation requirements into scalable engineering workflows.",
-    stack: "FANUC Cobots · Rockwell PLCs · C# · .NET · SQL · Controls · Manufacturing Systems",
+    category: "Capital efficiency / Industrial automation",
+    title: "Bringing engineering capability in-house.",
+    summary: "Primary controls owner of an internally developed pilot automation cell, bringing together software, electrical architecture, robotics and equipment commissioning.",
+    outcome: "Supported an alternative to an outsourced equipment build while developing internal engineering capability.",
+    scope: "Technical ownership · Contractor direction · Commissioning",
   },
   {
     number: "02",
-    title: "K-12 Integrated System",
-    label: "Full-stack platform · Penn State",
-    description:
-      "A web platform for class scheduling, inventory requests, checkout workflows, request tracking, and administrative reporting.",
-    impact:
-      "Built to replace manual coordination with a cleaner workflow for teachers, administrators, inventory staff, and outreach programme operations.",
-    stack: "ASP.NET Core · SQL Server · EF Core · Razor · JavaScript",
+    category: "Programme execution / Manufacturing operations",
+    title: "Aligning teams around complex technical programmes.",
+    summary: "Led cross-functional kick-offs and recurring plant coordination, translating technical requirements into defined workstreams, owners, milestones and issue resolution.",
+    outcome: "Created a shared operating rhythm across engineering, manufacturing, software and external partners.",
+    scope: "Stakeholder alignment · Risk management · Delivery planning",
   },
   {
     number: "03",
-    title: "VINsight",
-    label: "Applied AI concept · Automotive inspection",
-    description:
-      "A vehicle inspection concept using images and VIN data to generate structured condition reports, repair insights, and condition scoring.",
-    impact:
-      "Designed around dealership workflows where fast, consistent vehicle evaluation can support appraisal, reconditioning, and resale decisions.",
-    stack: "Applied AI · Automotive Data · Computer Vision · Product Strategy",
+    category: "Systems architecture / Operational reliability",
+    title: "Designing for the realities of production.",
+    summary: "Developed equipment architectures, test systems and proactive diagnostic solutions to support more reliable manufacturing processes and informed technical decisions.",
+    outcome: "Connected engineering design decisions to equipment maintainability, operational risk and long-term performance.",
+    scope: "Controls architecture · Testing · Reliability",
   },
 ];
 
-const timeline = [
+const experience = [
   {
-    role: "Manufacturing Electrical & Controls Engineer",
+    period: "2025 — Present",
     company: "General Motors",
-    date: "Aug 2025 — Present",
-    body: "Building software-driven manufacturing automation solutions that connect engineering requirements, controls systems, hardware, and production workflows.",
+    role: "SDV Tooling & Equipment Controls Engineer",
+    description: "Own technical workstreams for software-defined vehicle manufacturing equipment, from architecture and planning through equipment build and commissioning. Coordinate plant stakeholders, direct contractor technical work, and develop early-career engineering talent.",
+    tags: ["Technical ownership", "Programme delivery", "People development"],
   },
   {
-    role: "Manufacturing Engineer",
+    period: "2025",
     company: "General Motors",
-    date: "Jun 2025 — Aug 2025",
-    body: "Supported manufacturing operations, continuous improvement, and technical development across automation-focused initiatives.",
+    role: "Manufacturing Engineer Intern",
+    description: "Initiated development of a custom connected electronics platform for proactive diagnostics and equipment loss prevention.",
+    tags: ["Product development", "Connected systems"],
   },
   {
+    period: "2023 — 2024",
+    company: "General Motors",
     role: "Controls Engineer Intern",
-    company: "General Motors",
-    date: "May 2023 — Aug 2024",
-    body: "Developed controls solutions, prototyped hardware/software systems, and supported production reliability through diagnostics and system improvements.",
+    description: "Implemented equipment monitoring and loss-prevention solutions, modernised legacy controls and supported production reliability.",
+    tags: ["Industrial automation", "Operational efficiency"],
+  },
+  {
+    period: "2021 — 2022",
+    company: "Pennsylvania State University",
+    role: "Student Manager",
+    description: "Coordinated schedules and coverage for a large student workforce, supported team operations and organised employee engagement activities.",
+    tags: ["Workforce coordination", "Team operations"],
   },
 ];
 
-function run_content_tests() {
-  console.assert(focus_items.length === 4, "Expected four hero focus items.");
-  console.assert(skill_groups.length === 4, "Expected four skill groups.");
-  console.assert(projects.length >= 3, "Expected at least three selected projects.");
-  console.assert(projects.every((project) => project.number && project.title && project.label && project.description && project.impact && project.stack), "Every project should have complete editorial row content.");
-  console.assert(timeline.length >= 3, "Expected at least three timeline entries.");
+const perspectives = [
+  { number: "01", title: "Start with the business problem.", description: "The right technical solution starts with understanding what the organisation needs to accomplish, what constraints exist and how success will be measured." },
+  { number: "02", title: "Build for the people who operate it.", description: "A system is only as useful as its ability to be understood, maintained and improved by the people who depend on it." },
+  { number: "03", title: "Execution is a team sport.", description: "Clear ownership, shared priorities and effective communication are as important to delivery as sound technical decisions." },
+];
+
+const styles = `
+.rb-site { --ink:#202521; --muted:#5b625c; --paper:#f6f5ef; --line:#d8dbd2; --forest:#253a30; --accent:#c5d9a8; background:var(--paper); color:var(--ink); font-family:Inter,Arial,Helvetica,sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased; }
+.rb-site *, .rb-site *::before, .rb-site *::after { box-sizing:border-box; }
+.rb-site a { color:inherit; text-decoration:none; }
+.rb-site a:focus-visible, .rb-site button:focus-visible { outline:2px solid #778c5f; outline-offset:5px; }
+.rb-site h1,.rb-site h2,.rb-site h3,.rb-site p { margin:0; }
+.rb-site section[id] { scroll-margin-top:92px; }
+.rb-wrap { width:min(100% - 100px, 1280px); margin-inline:auto; }
+.rb-label { font-size:11px; font-weight:650; letter-spacing:.15em; text-transform:uppercase; }
+.rb-muted { color:var(--muted); }
+.rb-header { position:sticky; top:0; z-index:10; background:var(--paper); border-bottom:1px solid var(--line); }
+.rb-header-inner { display:flex; align-items:center; justify-content:space-between; min-height:78px; gap:25px; }
+.rb-brand { display:flex; align-items:center; gap:12px; font-size:14px; font-weight:700; letter-spacing:-.025em; white-space:nowrap; }
+.rb-mark { display:grid; place-items:center; width:34px; height:34px; border:1px solid #798077; font-size:12px; letter-spacing:-.09em; font-weight:750; }
+.rb-nav { display:flex; align-items:center; gap:35px; font-size:13px; font-weight:550; }
+.rb-nav a:hover,.rb-textlink:hover { color:#526e45; }
+.rb-contact-link { display:inline-flex; align-items:center; gap:18px; border:1px solid var(--ink); padding:10px 15px; font-size:13px; font-weight:650; white-space:nowrap; transition:background .2s,color .2s; }
+.rb-contact-link:hover { background:var(--ink); color:var(--paper); }
+.rb-hero { padding:100px 0 54px; }
+.rb-hero-kicker { display:flex; align-items:center; gap:12px; margin-bottom:34px; color:var(--muted); }
+.rb-dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:#738862; flex:none; }
+.rb-hero-grid { display:grid; grid-template-columns:minmax(0,1fr) 230px; gap:55px; align-items:end; }
+.rb-hero h1 { font-weight:560; font-size:clamp(56px,7.2vw,108px); letter-spacing:-.072em; line-height:.99; max-width:1000px; }
+.rb-hero h1 span { display:block; color:#657761; }
+.rb-hero-aside { border-left:1px solid var(--line); padding:3px 0 5px 24px; display:grid; gap:24px; }
+.rb-hero-aside p { font-size:14px; margin-top:7px; line-height:1.55; }
+.rb-hero-bottom { display:flex; justify-content:space-between; align-items:flex-end; gap:28px; margin-top:43px; }
+.rb-intro { font-size:clamp(17px,1.65vw,21px); max-width:680px; color:var(--muted); letter-spacing:-.018em; line-height:1.65; }
+.rb-textlink { display:inline-flex; gap:12px; align-items:center; font-size:13px; font-weight:650; white-space:nowrap; border-bottom:1px solid currentColor; padding:0 0 5px; }
+.rb-arrow { width:15px; height:15px; flex:none; }
+.rb-practice { margin-bottom:104px; }
+.rb-practice-inner { background:var(--forest); color:#f2f4e9; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); padding:37px 40px; }
+.rb-practice-item { padding:0 34px; border-left:1px solid #53665a; }
+.rb-practice-item:first-child { padding-left:0; border-left:0; }
+.rb-practice-item:last-child { padding-right:0; }
+.rb-practice-item .rb-label { color:var(--accent); }
+.rb-practice-item h2 { font-size:25px; font-weight:550; letter-spacing:-.045em; margin:12px 0 5px; }
+.rb-practice-item p { color:#d0dbcd; font-size:14px; max-width:280px; }
+.rb-section { padding:88px 0; border-top:1px solid var(--line); }
+.rb-section-head { display:grid; grid-template-columns:1fr 2fr; gap:35px; align-items:start; margin-bottom:47px; }
+.rb-section-head .rb-label { padding-top:10px; color:var(--muted); }
+.rb-section-head h2 { font-size:clamp(35px,4.5vw,63px); line-height:1.08; font-weight:550; letter-spacing:-.065em; max-width:850px; }
+.rb-section-head p { margin-top:20px; color:var(--muted); font-size:17px; max-width:680px; }
+.rb-work-list { border-top:1px solid var(--line); }
+.rb-work-row { display:grid; grid-template-columns:65px minmax(0,1.25fr) minmax(0,1fr); gap:35px; border-bottom:1px solid var(--line); padding:38px 0 40px; }
+.rb-index { color:#67765e; font-size:13px; font-variant-numeric:tabular-nums; padding-top:4px; }
+.rb-work-row h3 { font-size:clamp(24px,2.7vw,37px); line-height:1.12; font-weight:550; letter-spacing:-.047em; margin:12px 0 14px; }
+.rb-work-row p { color:var(--muted); font-size:15px; }
+.rb-outcome { display:flex; flex-direction:column; justify-content:space-between; gap:22px; border-left:1px solid var(--line); padding-left:30px; }
+.rb-outcome p { color:var(--ink); font-size:17px; line-height:1.6; margin-top:9px; }
+.rb-scope { color:var(--muted); font-size:12px; line-height:1.7; }
+.rb-note { color:var(--muted); font-size:12px; margin-top:19px; }
+.rb-career { background:#eaece4; }
+.rb-career-layout { display:grid; grid-template-columns:1fr 2fr; gap:35px; }
+.rb-career-aside { padding-right:28px; }
+.rb-career-aside p { color:var(--muted); max-width:280px; font-size:15px; margin:13px 0 24px; }
+.rb-timeline { border-top:1px solid #cbd0c5; }
+.rb-role { border-bottom:1px solid #cbd0c5; padding:26px 0 29px; display:grid; gap:10px; }
+.rb-role-meta { display:flex; justify-content:space-between; align-items:center; gap:15px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.rb-role-meta span:first-child { text-transform:uppercase; letter-spacing:.095em; font-weight:650; }
+.rb-role h3 { font-size:25px; line-height:1.23; font-weight:600; letter-spacing:-.035em; }
+.rb-role p { font-size:15px; color:var(--muted); max-width:760px; }
+.rb-tags { display:flex; flex-wrap:wrap; gap:8px 18px; font-size:12px; font-weight:550; color:#425444; margin-top:3px; }
+.rb-tags span + span::before { content:"/"; margin-right:18px; color:#929d8d; }
+.rb-education { grid-column:2; padding-top:24px; display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+.rb-education h3 { font-size:19px; font-weight:600; letter-spacing:-.035em; margin:8px 0 4px; }
+.rb-education p { font-size:14px; color:var(--muted); }
+.rb-perspectives { display:grid; grid-template-columns:repeat(3,1fr); gap:36px; }
+.rb-perspective { border-top:1px solid #959e8f; padding-top:22px; }
+.rb-perspective h3 { font-size:26px; line-height:1.2; font-weight:550; letter-spacing:-.04em; margin:23px 0 12px; }
+.rb-perspective p { color:var(--muted); font-size:15px; }
+.rb-footer { background:var(--forest); color:#f2f4e9; padding:74px 0 24px; }
+.rb-footer-main { display:grid; grid-template-columns:1.55fr 1fr; gap:65px; align-items:end; padding-bottom:70px; }
+.rb-footer h2 { font-weight:550; font-size:clamp(42px,6vw,80px); line-height:1.04; letter-spacing:-.065em; margin:20px 0; }
+.rb-footer p { color:#d0dbcd; font-size:16px; max-width:540px; }
+.rb-footer .rb-label { color:var(--accent); }
+.rb-footer-links { display:grid; }
+.rb-footer-links a { display:flex; align-items:center; justify-content:space-between; gap:15px; border-bottom:1px solid #53665a; padding:16px 0; font-size:15px; overflow-wrap:anywhere; }
+.rb-footer-links a:hover { color:var(--accent); }
+.rb-footer-bottom { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; border-top:1px solid #53665a; padding-top:21px; color:#c3d0c1; font-size:12px; }
+@media(min-width:1500px) { .rb-hero { padding-top:120px; } }
+@media(max-width:1000px) { .rb-wrap { width:calc(100% - 64px); } .rb-hero-grid { grid-template-columns:minmax(0,1fr) 195px; gap:32px; } .rb-hero h1 { font-size:clamp(48px,7.5vw,86px); } .rb-nav { gap:20px; } .rb-practice-inner { padding:28px; } .rb-practice-item { padding:0 22px; } .rb-work-row { gap:22px; grid-template-columns:40px minmax(0,1.25fr) minmax(0,1fr); } .rb-outcome { padding-left:22px; } }
+@media(max-width:720px) { .rb-wrap { width:calc(100% - 40px); } .rb-header-inner { min-height:66px; gap:12px; flex-wrap:wrap; padding:12px 0; } .rb-nav { width:100%; order:3; justify-content:space-between; gap:10px; padding:4px 0; font-size:12px; } .rb-contact-link { padding:8px 10px; gap:8px; font-size:12px; } .rb-site section[id] { scroll-margin-top:120px; } .rb-hero { padding:58px 0 30px; } .rb-hero-kicker { margin-bottom:22px; } .rb-hero-grid { grid-template-columns:1fr; gap:28px; } .rb-hero h1 { font-size:clamp(43px,10vw,72px); letter-spacing:-.066em; } .rb-hero-aside { border-left:0; border-top:1px solid var(--line); padding:16px 0 0; grid-template-columns:1fr 1fr; gap:15px; } .rb-hero-aside > div:last-child { grid-column:1 / -1; } .rb-hero-bottom { align-items:flex-start; flex-direction:column; gap:20px; margin-top:23px; } .rb-practice { margin-bottom:54px; } .rb-practice-inner { grid-template-columns:1fr; padding:22px; } .rb-practice-item,.rb-practice-item:first-child,.rb-practice-item:last-child { padding:20px 0; border-left:0; border-top:1px solid #53665a; } .rb-practice-item:first-child { padding-top:0; border-top:0; } .rb-practice-item:last-child { padding-bottom:0; } .rb-practice-item h2 { margin-top:8px; } .rb-section { padding:54px 0; } .rb-section-head,.rb-career-layout { grid-template-columns:1fr; gap:16px; } .rb-section-head { margin-bottom:28px; } .rb-section-head .rb-label { padding-top:0; } .rb-work-row { grid-template-columns:28px 1fr; gap:12px; padding:26px 0; } .rb-work-row h3 { margin:8px 0 12px; } .rb-outcome { grid-column:2; border-left:0; border-top:1px solid var(--line); padding:15px 0 0; gap:14px; } .rb-outcome p { font-size:15px; } .rb-career-aside { padding:0; } .rb-career-aside p { max-width:100%; margin-bottom:12px; } .rb-education { grid-column:1; grid-template-columns:1fr; padding-top:10px; } .rb-perspectives { grid-template-columns:1fr; gap:24px; } .rb-perspective h3 { margin:10px 0; } .rb-footer { padding:50px 0 22px; } .rb-footer-main { grid-template-columns:1fr; gap:22px; padding-bottom:42px; } }
+@media(prefers-reduced-motion:reduce) { .rb-site * { transition:none!important; } }
+`;
+
+function Arrow({ down = false }) {
+  return <svg className="rb-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d={down ? "M12 4v15m-6-6 6 6 6-6" : "M6 18 18 6M8 6h10v10"} stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
 
-function ArrowIcon({ size = 18 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
-      <path d="M7 17L17 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M9 7h8v8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function GithubIcon({ size = 20 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="shrink-0">
-      <path d="M12 .5A11.5 11.5 0 0 0 8.36 22.9c.58.11.79-.25.79-.56v-2.02c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.04 1.76 2.72 1.25 3.38.96.1-.75.4-1.25.73-1.54-2.57-.29-5.27-1.28-5.27-5.72 0-1.26.45-2.3 1.2-3.11-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.19A10.94 10.94 0 0 1 12 6.07c.98.01 1.96.13 2.88.39 2.2-1.5 3.17-1.19 3.17-1.19.64 1.59.24 2.77.12 3.06.75.81 1.2 1.85 1.2 3.11 0 4.45-2.71 5.42-5.29 5.71.42.36.78 1.07.78 2.16v3.03c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5Z" />
-    </svg>
-  );
-}
-
-function LinkedinIcon({ size = 20 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="shrink-0">
-      <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5.001 2.5 2.5 0 0 1 0-5ZM3 9.75h4v10.75H3V9.75Zm6.25 0h3.84v1.47h.05c.53-.96 1.84-1.98 3.79-1.98 4.05 0 4.8 2.67 4.8 6.14v5.12h-4v-4.54c0-1.08-.02-2.48-1.51-2.48-1.51 0-1.74 1.18-1.74 2.4v4.62h-4V9.75Z" />
-    </svg>
-  );
-}
-
-function MailIcon({ size = 20 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
-      <path d="M4 6h16v12H4V6Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-      <path d="m4 7 8 6 8-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function MapPinIcon({ size = 20 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
-      <path d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-      <path d="M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" stroke="currentColor" strokeWidth="2" />
-    </svg>
-  );
-}
-
-function SectionLabel({ children }) {
-  return (
-    <div className="mb-8 flex items-center gap-4 text-xs font-semibold uppercase tracking-[0.34em] text-slate-500">
-      <span>{children}</span>
-      <span className="h-px w-12 bg-slate-300" />
-    </div>
-  );
-}
-
-function Header() {
-  return (
-    <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 md:px-10">
-        <a href="#home" className="text-2xl font-medium tracking-tight text-slate-950">
-          RB
-        </a>
-
-        <nav className="hidden items-center gap-10 text-sm font-medium text-slate-700 md:flex">
-          <a className="transition hover:text-slate-950" href="#about">About</a>
-          <a className="transition hover:text-slate-950" href="#experience">Experience</a>
-          <a className="transition hover:text-slate-950" href="#projects">Projects</a>
-          <a className="transition hover:text-slate-950" href="#skills">Skills</a>
-          <a className="transition hover:text-slate-950" href="#contact">Contact</a>
-        </nav>
-
-        <div className="flex items-center gap-4 text-slate-900">
-          <a aria-label="LinkedIn" href="https://www.linkedin.com/in/robert--billings/" target="_blank" rel="noreferrer" className="transition hover:text-blue-700">
-            <LinkedinIcon />
-          </a>
-          <a aria-label="GitHub" href="https://github.com/robertjgvv" target="_blank" rel="noreferrer" className="transition hover:text-blue-700">
-            <GithubIcon />
-          </a>
-        </div>
-      </div>
-    </header>
-  );
-}
-
-function Hero() {
-  return (
-    <section id="home" className="relative overflow-hidden border-b border-slate-200 bg-[radial-gradient(circle_at_top_right,_rgba(59,130,246,0.10),_transparent_34%),linear-gradient(180deg,_#ffffff_0%,_#f8fafc_100%)]">
-      <div className="absolute right-0 top-20 h-72 w-72 rounded-full bg-blue-100/50 blur-3xl" />
-      <div className="absolute left-1/2 top-24 h-px w-[40rem] -rotate-12 bg-gradient-to-r from-transparent via-slate-300 to-transparent" />
-
-      <div className="mx-auto grid max-w-7xl gap-16 px-6 py-24 md:grid-cols-[1.45fr_1fr] md:px-10 md:py-32">
-        <div>
-          <p className="mb-8 text-sm font-semibold uppercase tracking-[0.42em] text-slate-500">
-            Robert Billings
-          </p>
-
-          <h1 className="max-w-4xl font-serif text-5xl leading-[1.05] tracking-tight text-slate-950 md:text-7xl">
-            Software Engineer building automation, manufacturing systems, and applied tools.
-          </h1>
-
-          <p className="mt-9 max-w-2xl text-xl leading-8 text-slate-600">
-            I build software and controls solutions that connect hardware, data, and industrial workflows to improve efficiency and drive real-world impact.
-          </p>
-
-          <div className="mt-10 flex flex-wrap items-center gap-5">
-            <a href="#projects" className="inline-flex items-center gap-3 bg-slate-950 px-7 py-4 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-slate-800">
-              View My Work
-              <ArrowIcon />
-            </a>
-            <a href="#contact" className="inline-flex items-center gap-3 border-b border-slate-950 px-1 py-4 text-sm font-semibold text-slate-950 transition hover:text-blue-700">
-              Get in Touch
-              <ArrowIcon />
-            </a>
-          </div>
-        </div>
-
-        <aside className="relative border-l border-slate-300 pl-8 md:mt-24">
-          <span className="absolute -left-[5px] top-0 h-2.5 w-2.5 rounded-full bg-slate-500" />
-          <div className="space-y-10">
-            {focus_items.map((item) => (
-              <div key={item.label}>
-                <p className="mb-3 text-xs font-bold uppercase tracking-[0.28em] text-slate-500">{item.label}</p>
-                <p className="text-base font-medium leading-7 text-slate-900">{item.value}</p>
-              </div>
-            ))}
-          </div>
-        </aside>
-      </div>
-    </section>
-  );
-}
-
-function About() {
-  return (
-    <section id="about" className="border-b border-slate-200 bg-white">
-      <div className="mx-auto grid max-w-7xl gap-14 px-6 py-20 md:grid-cols-[0.9fr_1.1fr] md:px-10">
-        <div>
-          <SectionLabel>About Me</SectionLabel>
-          <h2 className="font-serif text-4xl leading-tight tracking-tight text-slate-950 md:text-5xl">
-            Engineer. Problem solver. System builder.
-          </h2>
-        </div>
-
-        <div className="space-y-6 text-lg leading-8 text-slate-600">
-          <p>
-            I am driven by the challenge of turning complex engineering problems into simple, reliable systems. Whether I am developing software tools, designing controls systems, or integrating data into operational workflows, I focus on building solutions that create measurable impact.
-          </p>
-          <p>
-            My background combines software engineering, controls, electrical systems, and manufacturing operations. That blend gives me a practical view of how software should work when it has to support real people, physical equipment, and production environments.
-          </p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Skills() {
-  return (
-    <section id="skills" className="border-b border-slate-200 bg-slate-50">
-      <div className="mx-auto max-w-7xl px-6 py-20 md:px-10">
-        <SectionLabel>Skills & Focus</SectionLabel>
-        <div className="grid gap-8 md:grid-cols-4">
-          {skill_groups.map((group) => (
-            <div key={group.title} className="border-t border-slate-300 pt-8">
-              <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.28em] text-slate-500">{group.title}</h3>
-              <p className="text-lg leading-8 text-slate-900">{group.items}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Projects() {
-  return (
-    <section id="projects" className="border-b border-slate-200 bg-white">
-      <div className="mx-auto max-w-7xl px-6 py-20 md:px-10">
-        <div className="mb-14 grid gap-8 md:grid-cols-[0.8fr_1.2fr]">
-          <div>
-            <SectionLabel>Selected Systems</SectionLabel>
-            <h2 className="font-serif text-4xl leading-tight tracking-tight text-slate-950 md:text-5xl">
-              Work that connects software to real-world engineering.
-            </h2>
-          </div>
-          <p className="max-w-2xl self-end text-lg leading-8 text-slate-600">
-            A few of the systems and concepts that best represent how I think: practical software, physical processes, clean workflows, and engineering judgement.
-          </p>
-        </div>
-
-        <div className="border-y border-slate-200">
-          {projects.map((project, index) => (
-            <article
-              key={project.title}
-              className={`group grid gap-8 py-10 transition hover:bg-slate-50 md:grid-cols-[0.28fr_1fr_0.9fr] md:px-6 ${index !== projects.length - 1 ? "border-b border-slate-200" : ""}`}
-            >
-              <div>
-                <span className="font-serif text-5xl text-slate-300 transition group-hover:text-slate-500 md:text-6xl">
-                  {project.number}
-                </span>
-              </div>
-
-              <div>
-                <p className="mb-4 text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
-                  {project.label}
-                </p>
-                <h3 className="font-serif text-4xl leading-tight text-slate-950 md:text-5xl">
-                  {project.title}
-                </h3>
-                <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-                  {project.description}
-                </p>
-              </div>
-
-              <div className="flex flex-col justify-between gap-8 md:pt-11">
-                <p className="text-base leading-7 text-slate-600">
-                  {project.impact}
-                </p>
-                <div>
-                  <p className="mb-4 text-xs font-bold uppercase tracking-[0.24em] text-slate-500">
-                    Stack / Focus
-                  </p>
-                  <p className="text-sm font-medium leading-7 text-slate-900">
-                    {project.stack}
-                  </p>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Experience() {
-  return (
-    <section id="experience" className="border-b border-slate-200 bg-slate-50">
-      <div className="mx-auto max-w-7xl px-6 py-20 md:px-10">
-        <SectionLabel>Experience</SectionLabel>
-        <div className="space-y-0 border-y border-slate-200">
-          {timeline.map((item) => (
-            <article key={item.role} className="grid gap-6 border-b border-slate-200 py-8 last:border-b-0 md:grid-cols-[0.7fr_1.3fr]">
-              <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.22em] text-slate-500">{item.company}</p>
-                <p className="mt-2 text-sm text-slate-500">{item.date}</p>
-              </div>
-              <div>
-                <h3 className="font-serif text-3xl text-slate-950">{item.role}</h3>
-                <p className="mt-4 max-w-3xl text-base leading-7 text-slate-600">{item.body}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Contact() {
-  return (
-    <section id="contact" className="bg-white">
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 md:grid-cols-[1fr_1fr] md:px-10">
-        <div>
-          <SectionLabel>Contact</SectionLabel>
-          <h2 className="font-serif text-4xl leading-tight text-slate-950 md:text-5xl">
-            Let’s build something useful.
-          </h2>
-          <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
-            I am always interested in meaningful engineering problems, especially where software meets automation, manufacturing, hardware, or data.
-          </p>
-        </div>
-
-        <div className="grid content-end gap-5 text-slate-900">
-          <a className="flex items-center gap-4 border-b border-slate-200 py-4 transition hover:text-blue-700" href="mailto:robert.billings.dev@gmail.com">
-            <MailIcon />
-            robert.billings.dev@gmail.com
-          </a>
-          <a className="flex items-center gap-4 border-b border-slate-200 py-4 transition hover:text-blue-700" href="https://github.com/robertjgvv" target="_blank" rel="noreferrer">
-            <GithubIcon />
-            github.com/robertjgvv
-          </a>
-          <a className="flex items-center gap-4 border-b border-slate-200 py-4 transition hover:text-blue-700" href="https://www.linkedin.com/in/robert--billings/" target="_blank" rel="noreferrer">
-            <LinkedinIcon />
-            linkedin.com/in/robert--billings
-          </a>
-          <div className="flex items-center gap-4 py-4 text-slate-600">
-            <MapPinIcon />
-            Royal Oak, Michigan
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+function SectionHeading({ label, title, description }) {
+  return <div className="rb-section-head"><div className="rb-label">{label}</div><div><h2>{title}</h2>{description && <p>{description}</p>}</div></div>;
 }
 
 export default function PortfolioHomepage() {
-  if (typeof console !== "undefined") {
-    run_content_tests();
-  }
-
   return (
-    <main className="min-h-screen bg-white font-sans text-slate-950">
-      <Header />
-      <Hero />
-      <About />
-      <Skills />
-      <Projects />
-      <Experience />
-      <Contact />
-      <footer className="border-t border-slate-200 bg-white px-6 py-8 text-center text-sm text-slate-500">
-        © 2026 Robert Billings. Built with care, engineering judgment, and a bias toward useful systems.
+    <div className="rb-site" id="home">
+      <style>{styles}</style>
+      <header className="rb-header">
+        <div className="rb-wrap rb-header-inner">
+          <a className="rb-brand" href="#home" aria-label="Robert Billings home"><span className="rb-mark" aria-hidden="true">RB</span>Robert Billings</a>
+          <nav className="rb-nav" aria-label="Main navigation">{links.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}</nav>
+          <a className="rb-contact-link" href="#contact">Get in touch <Arrow /></a>
+        </div>
+      </header>
+      <main>
+        <section className="rb-hero" aria-labelledby="rb-hero-title">
+          <div className="rb-wrap">
+            <div className="rb-label rb-hero-kicker"><span className="rb-dot" /> Engineering · Technology · Operations</div>
+            <div className="rb-hero-grid">
+              <h1 id="rb-hero-title">Engineering with <span>business in mind.</span></h1>
+              <aside className="rb-hero-aside" aria-label="Professional profile">
+                <div><div className="rb-label rb-muted">Current role</div><p>SDV Tooling & Equipment<br />Controls Engineer<br />General Motors</p></div>
+                <div><div className="rb-label rb-muted">Based in</div><p>Detroit metropolitan area</p></div>
+                <div><div className="rb-label rb-muted">Education</div><p>Engineering Management, M.Eng. in progress<br />Penn State</p></div>
+              </aside>
+            </div>
+            <div className="rb-hero-bottom">
+              <p className="rb-intro">I'm Robert Billings. I bring technical depth and an operational perspective to complex engineering initiatives, with a focus on capital efficiency, cross-functional execution and building sustainable engineering capability.</p>
+              <a className="rb-textlink" href="#work">Explore selected work <Arrow down /></a>
+            </div>
+          </div>
+        </section>
+        <div className="rb-wrap rb-practice">
+          <div className="rb-practice-inner">
+            <article className="rb-practice-item"><div className="rb-label">01 / Strategy</div><h2>Technical direction</h2><p>Connecting engineering decisions to operational priorities, cost and long-term value.</p></article>
+            <article className="rb-practice-item"><div className="rb-label">02 / Execution</div><h2>Programme delivery</h2><p>Bringing complex workstreams, stakeholders and technical requirements together.</p></article>
+            <article className="rb-practice-item"><div className="rb-label">03 / Leadership</div><h2>Building capability</h2><p>Developing people, strengthening alignment and enabling effective teams.</p></article>
+          </div>
+        </div>
+        <section id="work" className="rb-section">
+          <div className="rb-wrap">
+            <SectionHeading label="01 / Selected initiatives" title="From technical decisions to operational impact." description="A selection of work across industrial systems, engineering delivery and manufacturing operations." />
+            <div className="rb-work-list">
+              {initiatives.map(item => <article className="rb-work-row" key={item.number}>
+                <div className="rb-index">{item.number}</div>
+                <div><div className="rb-label rb-muted">{item.category}</div><h3>{item.title}</h3><p>{item.summary}</p></div>
+                <div className="rb-outcome"><div><div className="rb-label rb-muted">Business contribution</div><p>{item.outcome}</p></div><div className="rb-scope">{item.scope}</div></div>
+              </article>)}
+            </div>
+            <p className="rb-note">Professional initiatives are described at a high level to respect employer confidentiality.</p>
+          </div>
+        </section>
+        <section id="experience" className="rb-section rb-career">
+          <div className="rb-wrap">
+            <SectionHeading label="02 / Professional background" title="A foundation in engineering. A focus on leadership." />
+            <div className="rb-career-layout">
+              <aside className="rb-career-aside"><div className="rb-label rb-muted">Career trajectory</div><p>My background spans industrial automation, software development, manufacturing operations and team coordination. I am continuing to develop that foundation through graduate study in engineering management.</p><a className="rb-textlink" href="https://www.linkedin.com/in/robert--billings/" target="_blank" rel="noopener noreferrer">LinkedIn profile <Arrow /></a></aside>
+              <div className="rb-timeline">
+                {experience.map(item => <article className="rb-role" key={item.role}><div className="rb-role-meta"><span>{item.company}</span><span>{item.period}</span></div><h3>{item.role}</h3><p>{item.description}</p><div className="rb-tags">{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div></article>)}
+              </div>
+              <div className="rb-education">
+                <div><div className="rb-label rb-muted">Graduate education · In progress</div><h3>Master of Engineering Management</h3><p>Pennsylvania State University</p></div>
+                <div><div className="rb-label rb-muted">Undergraduate education</div><h3>B.S. Software Engineering</h3><p>Pennsylvania State University</p></div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="perspective" className="rb-section">
+          <div className="rb-wrap">
+            <SectionHeading label="03 / Perspective" title="How I approach engineering." description="The principles that guide my work, from technical design to the coordination of people and projects." />
+            <div className="rb-perspectives">{perspectives.map(item => <article className="rb-perspective" key={item.number}><div className="rb-index">{item.number}</div><h3>{item.title}</h3><p>{item.description}</p></article>)}</div>
+          </div>
+        </section>
+      </main>
+      <footer id="contact" className="rb-footer">
+        <div className="rb-wrap">
+          <div className="rb-footer-main">
+            <div><div className="rb-label">04 / Contact</div><h2>Good engineering starts with a conversation.</h2><p>I'm interested in connecting with people working across technology, engineering leadership and the future of manufacturing.</p></div>
+            <div className="rb-footer-links">
+              <a href="mailto:robert.billings.dev@gmail.com"><span>Email</span><Arrow /></a>
+              <a href="https://www.linkedin.com/in/robert--billings/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><Arrow /></a>
+              <a href="https://github.com/robertjgvv" target="_blank" rel="noopener noreferrer"><span>GitHub</span><Arrow /></a>
+            </div>
+          </div>
+          <div className="rb-footer-bottom"><span>© {new Date().getFullYear()} Robert Billings</span><span>Personal website · Views are my own.</span><a href="#home">Back to top ↑</a></div>
+        </div>
       </footer>
-    </main>
+    </div>
   );
 }
